@@ -5,6 +5,7 @@ import Button from './ui/Button';
 import Input from './ui/Input';
 import Label from './ui/Label';
 import Textarea from './ui/Textarea';
+import { supabase } from '@/lib/supabase';
 
 const Waitlist: React.FC = () => {
     const [name, setName] = useState('');
@@ -23,17 +24,25 @@ const Waitlist: React.FC = () => {
         setStatus('submitting');
         setMessage('');
 
-        // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 1500));
-        
-        console.log('Waitlist submission:', { name, email, reason });
+        // Insert into Supabase
+        const { error } = await supabase.from('waitlist').insert({
+            name: name.trim(),
+            email: email.trim(),
+            reason: reason.trim() || null,
+        });
+
+        if (error) {
+            setStatus('error');
+            setMessage(error.message || 'Failed to join waitlist. Please try again.');
+            return;
+        }
 
         setStatus('success');
         setMessage('Thank you! You have been added to the waitlist.');
         setName('');
         setEmail('');
         setReason('');
-        
+
         setTimeout(() => {
             setStatus('idle');
             setMessage('');
