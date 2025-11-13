@@ -1,20 +1,31 @@
 
 import React from 'react';
-import Hero from './components/Hero';
-import Membership from './components/Membership';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import HomePage from './src/pages/HomePage';
+import WaitlistPage from './src/pages/WaitlistPage';
+import MembershipPage from './src/pages/MembershipPage';
+import AboutPage from './src/pages/AboutPage';
+import ContactPage from './src/pages/ContactPage';
+import TermsPage from './src/pages/TermsPage';
 import SiteFooter from './components/SiteFooter';
-import Waitlist from './components/Waitlist';
 
 const App: React.FC = () => {
   return (
-    <div className="relative overflow-x-hidden font-sans">
-      <main>
-        <Hero />
-        <Waitlist />
-        <Membership />
-      </main>
-      <SiteFooter />
-    </div>
+    <BrowserRouter>
+      <div className="relative overflow-x-hidden font-sans">
+        <main>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/waitlist" element={<WaitlistPage />} />
+            <Route path="/membership" element={<MembershipPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+          </Routes>
+        </main>
+        <SiteFooter />
+      </div>
+    </BrowserRouter>
   );
 };
 

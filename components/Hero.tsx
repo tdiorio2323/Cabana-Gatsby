@@ -1,9 +1,11 @@
 
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Button from './ui/Button';
 import { GoogleGenAI } from '@google/genai';
 
 const Hero: React.FC = () => {
+  const navigate = useNavigate();
   const [imageUrl, setImageUrl] = useState("https://picsum.photos/1920/1080?grayscale&blur=2");
   const [isLoading, setIsLoading] = useState(true);
 
@@ -24,7 +26,7 @@ const Hero: React.FC = () => {
         if (response.generatedImages && response.generatedImages.length > 0) {
           const base64ImageBytes: string = response.generatedImages[0].image.imageBytes;
           const fullImageUrl = `data:image/jpeg;base64,${base64ImageBytes}`;
-          
+
           const img = new Image();
           img.src = fullImageUrl;
           img.onload = () => {
@@ -42,7 +44,7 @@ const Hero: React.FC = () => {
   }, []);
 
   const handleJoinWaitlistClick = () => {
-    document.getElementById('waitlist-section')?.scrollIntoView({ behavior: 'smooth' });
+    navigate('/waitlist');
   };
 
   return (
@@ -68,7 +70,7 @@ const Hero: React.FC = () => {
           <Button variant="primary" size="lg" onClick={handleJoinWaitlistClick}>
             Join Waitlist
           </Button>
-          <Button variant="outline" size="lg">
+          <Button variant="outline" size="lg" onClick={() => navigate('/membership')}>
             Apply for Membership
           </Button>
         </div>
